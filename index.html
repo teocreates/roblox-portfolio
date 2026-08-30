@@ -1,171 +1,574 @@
 <!DOCTYPE html>
-
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<title>Your Name | Roblox Developer</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-<link rel="stylesheet" href="style.css">
-```
+    <title>Teocreates</title>
 
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/pfp.png"
+    >
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-```
-<nav>
-    <h1 class="logo">YOURNAME</h1>
+    <audio
+        id="backgroundMusic"
+        loop
+        preload="auto"
+    >
+        <source
+            src="music/I Know.mp3"
+            type="audio/mpeg"
+        >
+    </audio>
 
-    <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+
+    <button
+        class="music-button magnetic"
+        id="musicButton"
+        type="button"
+        aria-label="Play music"
+    >
+        <span class="music-icon">♪</span>
+
+        <span id="musicText">
+            PLAY MUSIC
+        </span>
+    </button>
+
+
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+
+    <div class="page-loader">
+        <div class="loader-text">
+            TEO<span>.</span>
+        </div>
     </div>
-</nav>
 
 
-<main>
+    <nav class="navbar">
 
-    <section class="hero">
-
-        <p class="eyebrow">ROBLOX DEVELOPER</p>
-
-        <h2>
-            I build experiences
-            <span>players remember.</span>
-        </h2>
-
-        <p class="hero-description">
-            Roblox developer specializing in creating polished,
-            engaging, and high-quality experiences.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="button primary">
-                View My Work
-            </a>
-
-            <a href="#contact" class="button secondary">
-                Contact Me
-            </a>
-        </div>
-
-    </section>
-
-
-    <section id="about" class="section">
-
-        <p class="section-label">ABOUT ME</p>
-
-        <h2>Building experiences for millions of players.</h2>
-
-        <p>
-            I'm a Roblox developer passionate about creating
-            polished games, systems, and experiences.
-        </p>
-
-    </section>
-
-
-    <section id="projects" class="section">
-
-        <p class="section-label">PROJECTS</p>
-
-        <h2>Featured Work</h2>
-
-        <div class="projects-grid">
-
-            <div class="project-card">
-                <div class="project-image">
-                    PROJECT 01
-                </div>
-
-                <h3>Your Project Name</h3>
-
-                <p>
-                    Short description of what you worked on
-                    and what makes the project interesting.
-                </p>
-
-                <div class="tags">
-                    <span>UI</span>
-                    <span>Scripting</span>
-                    <span>Building</span>
-                </div>
-            </div>
-
-
-            <div class="project-card">
-                <div class="project-image">
-                    PROJECT 02
-                </div>
-
-                <h3>Your Project Name</h3>
-
-                <p>
-                    Short description of this project and
-                    your contribution to it.
-                </p>
-
-                <div class="tags">
-                    <span>Systems</span>
-                    <span>Gameplay</span>
-                </div>
-            </div>
-
-
-            <div class="project-card">
-                <div class="project-image">
-                    PROJECT 03
-                </div>
-
-                <h3>Your Project Name</h3>
-
-                <p>
-                    Short description of your work on this
-                    experience.
-                </p>
-
-                <div class="tags">
-                    <span>Development</span>
-                    <span>Design</span>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <section id="contact" class="section contact">
-
-        <p class="section-label">CONTACT</p>
-
-        <h2>Let's work together.</h2>
-
-        <p>
-            Interested in working together? Feel free to reach out.
-        </p>
-
-        <a href="mailto:your@email.com" class="button primary">
-            Get In Touch
+        <a
+            href="#home"
+            class="nav-logo magnetic"
+        >
+            TEO<span>.</span>
         </a>
 
-    </section>
 
-</main>
+        <div class="nav-right">
+
+            <a
+                href="#portfolio"
+                class="magnetic"
+            >
+                WORK
+            </a>
+
+            <a
+                href="#contact"
+                class="magnetic"
+            >
+                CONTACT
+            </a>
+
+        </div>
+
+    </nav>
 
 
-<footer>
-    <p>© 2026 YOURNAME. All rights reserved.</p>
-</footer>
+    <main>
+
+        <section
+            class="hero"
+            id="home"
+        >
+
+            <div class="hero-top">
+
+                <p class="hero-tag">
+                    ROBLOX BUILDER & COMMUNITY MANAGER
+                </p>
 
 
-<script src="script.js"></script>
-```
+                <div class="availability">
+
+                    <span class="status-dot"></span>
+
+                    AVAILABLE FOR WORK
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-content">
+
+                <div class="profile-wrapper">
+
+                    <img
+                        src="images/pfp.png"
+                        alt="Teocreates Profile Picture"
+                        class="profile-image"
+                    >
+
+                </div>
+
+
+                <div class="hero-title">
+
+                    <h1>
+                        TEO
+                    </h1>
+
+                    <h1 class="outlined-text">
+                        CREATES
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-bottom">
+
+                <p class="hero-description">
+
+                    Roblox builder specializing in
+                    stud-style builds and community
+                    management.
+
+                </p>
+
+
+                <a
+                    href="#portfolio"
+                    class="scroll-button magnetic"
+                >
+
+                    <span>
+                        SCROLL TO EXPLORE
+                    </span>
+
+                    <span class="arrow">
+                        ↓
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="banner-section">
+
+            <div class="banner-wrapper reveal">
+
+                <img
+                    src="images/banner.png"
+                    alt="Teocreates Banner"
+                    class="banner-image"
+                >
+
+
+                <div class="banner-overlay">
+
+                    <p>
+                        ROBLOX BUILDER
+                    </p>
+
+
+                    <h2>
+                        BUILDING WORLDS.
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <div class="section-number reveal">
+                01
+            </div>
+
+
+            <div class="about-content reveal">
+
+                <p class="section-label">
+                    ABOUT ME
+                </p>
+
+
+                <h2>
+
+                    I BUILD
+
+                    <span>
+                        EXPERIENCES.
+                    </span>
+
+                </h2>
+
+
+                <p class="about-description">
+
+                    I'm Teocreates, a Roblox builder
+                    specializing in stud-style builds
+                    and community management.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="skills-section">
+
+            <div class="skills-header reveal">
+
+                <p class="section-label">
+                    WHAT I DO
+                </p>
+
+
+                <h2>
+                    SERVICES
+                </h2>
+
+            </div>
+
+
+            <div class="skills-list">
+
+
+                <div class="skill-item reveal">
+
+                    <span class="skill-number">
+                        01
+                    </span>
+
+
+                    <h3>
+                        ROBLOX STUD BUILDING
+                    </h3>
+
+
+                    <span class="skill-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+
+                <div class="skill-item reveal">
+
+                    <span class="skill-number">
+                        02
+                    </span>
+
+
+                    <h3>
+                        COMMUNITY MANAGEMENT
+                    </h3>
+
+
+                    <span class="skill-arrow">
+                        ↗
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section
+            id="portfolio"
+            class="projects-section"
+        >
+
+            <div class="projects-header reveal">
+
+                <p class="section-label">
+                    SELECTED WORK
+                </p>
+
+
+                <h2>
+                    PORTFOLIO
+                </h2>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <article
+                    class="project-card reveal"
+                    data-image="images/naturepack.png"
+                    data-title="NATURE PACK"
+                >
+
+                    <div class="project-number">
+                        01
+                    </div>
+
+
+                    <div class="project-image">
+
+                        <img
+                            src="images/naturepack.png"
+                            alt="Nature Pack"
+                        >
+
+
+                        <div class="project-hover">
+
+                            <span>
+                                VIEW PROJECT
+                            </span>
+
+
+                            <span class="view-icon">
+                                ↗
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <h3>
+                            NATURE PACK
+                        </h3>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section
+            id="contact"
+            class="contact-section"
+        >
+
+            <div class="contact-intro reveal">
+
+                <p class="section-label">
+                    GET IN TOUCH
+                </p>
+
+
+                <h2>
+
+                    LET'S
+
+                    <span>
+                        CONNECT.
+                    </span>
+
+                </h2>
+
+            </div>
+
+
+            <div class="contact-links">
+
+
+                <a
+                    href="https://x.com/teodevs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link magnetic"
+                >
+
+                    <div>
+
+                        <span class="contact-number">
+                            01
+                        </span>
+
+
+                        <h3>
+                            TWITTER / X
+                        </h3>
+
+                    </div>
+
+
+                    <div class="contact-handle">
+
+                        @teodevs
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <button
+                    class="contact-link discord-button magnetic"
+                    id="discordButton"
+                    type="button"
+                >
+
+                    <div>
+
+                        <span class="contact-number">
+                            02
+                        </span>
+
+
+                        <h3>
+                            DISCORD
+                        </h3>
+
+                    </div>
+
+
+                    <div class="contact-handle">
+
+                        @teocreates
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <a
+                    href="https://www.roblox.com/users/11587630212/profile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link magnetic"
+                >
+
+                    <div>
+
+                        <span class="contact-number">
+                            03
+                        </span>
+
+
+                        <h3>
+                            ROBLOX
+                        </h3>
+
+                    </div>
+
+
+                    <div class="contact-handle">
+
+                        @teocreates
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            ©
+            <span id="year"></span>
+            TEOCREATES
+        </p>
+
+
+        <p>
+            ROBLOX STUD BUILDER & COMMUNITY MANAGER
+        </p>
+
+    </footer>
+
+
+    <div
+        class="portfolio-modal"
+        id="portfolioModal"
+    >
+
+        <button
+            class="modal-close magnetic"
+            id="modalClose"
+            type="button"
+            aria-label="Close portfolio viewer"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-content">
+
+            <div class="modal-top">
+
+                <span>
+                    SELECTED WORK
+                </span>
+
+
+                <span id="modalTitle">
+                    NATURE PACK
+                </span>
+
+            </div>
+
+
+            <img
+                id="modalImage"
+                src=""
+                alt="Portfolio Project"
+            >
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
