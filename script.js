@@ -136,7 +136,7 @@ animateCursor();
 
 const interactiveElements =
     document.querySelectorAll(
-        "a, button, .project-card, .skill-item"
+        "a, button, .skill-item, .portfolio-placeholder"
     );
 
 
@@ -333,124 +333,6 @@ revealElements.forEach(
         revealObserver.observe(
             element
         );
-
-    }
-);
-
-
-
-const portfolioProject =
-    document.getElementById(
-        "portfolioProject"
-    );
-
-
-const portfolioModal =
-    document.getElementById(
-        "portfolioModal"
-    );
-
-
-const modalClose =
-    document.getElementById(
-        "modalClose"
-    );
-
-
-if (portfolioProject) {
-
-    portfolioProject.addEventListener(
-        "click",
-        () => {
-
-            if (!portfolioModal) {
-
-                return;
-
-            }
-
-
-            portfolioModal.classList.add(
-                "active"
-            );
-
-
-            document.body.classList.add(
-                "modal-open"
-            );
-
-        }
-    );
-
-}
-
-
-
-function closeModal() {
-
-    if (!portfolioModal) {
-
-        return;
-
-    }
-
-
-    portfolioModal.classList.remove(
-        "active"
-    );
-
-
-    document.body.classList.remove(
-        "modal-open"
-    );
-
-}
-
-
-
-if (modalClose) {
-
-    modalClose.addEventListener(
-        "click",
-        closeModal
-    );
-
-}
-
-
-
-if (portfolioModal) {
-
-    portfolioModal.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target === portfolioModal
-            ) {
-
-                closeModal();
-
-            }
-
-        }
-    );
-
-}
-
-
-
-document.addEventListener(
-    "keydown",
-    (event) => {
-
-        if (
-            event.key === "Escape"
-        ) {
-
-            closeModal();
-
-        }
 
     }
 );
