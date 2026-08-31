@@ -24,6 +24,24 @@ const musicText =
     );
 
 
+const portfolioProject =
+    document.getElementById(
+        "portfolioProject"
+    );
+
+
+const portfolioModal =
+    document.getElementById(
+        "portfolioModal"
+    );
+
+
+const modalClose =
+    document.getElementById(
+        "modalClose"
+    );
+
+
 let mouseX = 0;
 let mouseY = 0;
 
@@ -136,7 +154,7 @@ animateCursor();
 
 const interactiveElements =
     document.querySelectorAll(
-        "a, button, .skill-item, .portfolio-placeholder"
+        "a, button, .skill-item, .portfolio-project"
     );
 
 
@@ -351,14 +369,10 @@ if (discordButton) {
         "click",
         async () => {
 
-            const username =
-                "@teocreates";
-
-
             try {
 
                 await navigator.clipboard.writeText(
-                    username
+                    "@teocreates"
                 );
 
             } catch (error) {
@@ -373,6 +387,113 @@ if (discordButton) {
     );
 
 }
+
+
+
+/* PORTFOLIO MODAL */
+
+function openPortfolio() {
+
+    if (!portfolioModal) {
+
+        return;
+
+    }
+
+
+    portfolioModal.classList.add(
+        "open"
+    );
+
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+}
+
+
+
+function closePortfolio() {
+
+    if (!portfolioModal) {
+
+        return;
+
+    }
+
+
+    portfolioModal.classList.remove(
+        "open"
+    );
+
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+
+
+if (portfolioProject) {
+
+    portfolioProject.addEventListener(
+        "click",
+        openPortfolio
+    );
+
+}
+
+
+
+if (modalClose) {
+
+    modalClose.addEventListener(
+        "click",
+        closePortfolio
+    );
+
+}
+
+
+
+if (portfolioModal) {
+
+    portfolioModal.addEventListener(
+        "click",
+        (event) => {
+
+            if (
+                event.target ===
+                portfolioModal
+            ) {
+
+                closePortfolio();
+
+            }
+
+        }
+    );
+
+}
+
+
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closePortfolio();
+
+        }
+
+    }
+);
 
 
 
@@ -453,9 +574,13 @@ function fadeMusicIn() {
     backgroundMusic.volume = 0;
 
 
-    const targetVolume = 0.45;
+    const targetVolume =
+        0.45;
 
-    const fadeDuration = 2500;
+
+    const fadeDuration =
+        2500;
+
 
     const startTime =
         performance.now();
@@ -525,7 +650,9 @@ function fadeMusicOut(
         backgroundMusic.volume;
 
 
-    const fadeDuration = 700;
+    const fadeDuration =
+        700;
+
 
     const startTime =
         performance.now();
