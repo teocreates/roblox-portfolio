@@ -339,9 +339,9 @@ revealElements.forEach(
 
 
 
-const projectCards =
-    document.querySelectorAll(
-        ".project-card"
+const portfolioProject =
+    document.getElementById(
+        "portfolioProject"
     );
 
 
@@ -351,64 +351,38 @@ const portfolioModal =
     );
 
 
-const modalImage =
-    document.getElementById(
-        "modalImage"
-    );
-
-
-const modalTitle =
-    document.getElementById(
-        "modalTitle"
-    );
-
-
 const modalClose =
     document.getElementById(
         "modalClose"
     );
 
 
-projectCards.forEach(
-    (card) => {
+if (portfolioProject) {
 
-        card.addEventListener(
-            "click",
-            () => {
+    portfolioProject.addEventListener(
+        "click",
+        () => {
 
-                if (
-                    !portfolioModal ||
-                    !modalImage ||
-                    !modalTitle
-                ) {
+            if (!portfolioModal) {
 
-                    return;
-
-                }
-
-
-                modalImage.src =
-                    card.dataset.image;
-
-
-                modalTitle.textContent =
-                    card.dataset.title;
-
-
-                portfolioModal.classList.add(
-                    "active"
-                );
-
-
-                document.body.classList.add(
-                    "modal-open"
-                );
+                return;
 
             }
-        );
 
-    }
-);
+
+            portfolioModal.classList.add(
+                "active"
+            );
+
+
+            document.body.classList.add(
+                "modal-open"
+            );
+
+        }
+    );
+
+}
 
 
 
