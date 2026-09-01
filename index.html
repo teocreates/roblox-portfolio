@@ -1,580 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Teocreates</title>
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="images/pfp.png"
-    >
+    <link rel="icon" type="image/png" href="images/pfp.png">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <audio
-        id="backgroundMusic"
-        loop
-        preload="auto"
-    >
-        <source
-            src="music/I Know.mp3"
-            type="audio/mpeg"
-        >
-    </audio>
-
-
-    <button
-        class="music-button magnetic"
-        id="musicButton"
-        type="button"
-        aria-label="Play music"
-    >
-        <span class="music-icon">♪</span>
-
-        <span id="musicText">
-            PLAY MUSIC
-        </span>
-    </button>
-
-
+    <!-- Custom Cursor -->
     <div class="cursor"></div>
     <div class="cursor-dot"></div>
 
+    <!-- Background -->
+    <div class="background-glow"></div>
+    <div class="noise"></div>
 
-    <div class="page-loader">
+    <!-- Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="music/I Know.mp3" type="audio/mpeg">
+    </audio>
 
-        <div class="loader-text">
-            TEO<span>.</span>
-        </div>
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">TEOCREATES</a>
 
-    </div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#portfolio">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-
-    <nav class="navbar">
-
-        <a
-            href="#home"
-            class="nav-logo magnetic"
-        >
-            TEO<span>.</span>
-        </a>
-
-
-        <div class="nav-right">
-
-            <a
-                href="#portfolio"
-                class="magnetic"
-            >
-                WORK
-            </a>
-
-            <a
-                href="#contact"
-                class="magnetic"
-            >
-                CONTACT
-            </a>
-
-        </div>
-
-    </nav>
+        <button class="music-button" id="musicButton" aria-label="Toggle music">
+            <span id="musicIcon">♪</span>
+        </button>
+    </header>
 
 
     <main>
 
-        <section
-            class="hero"
-            id="home"
-        >
+        <!-- Hero -->
+        <section class="hero" id="home">
 
-            <div class="hero-top">
-
-                <p class="hero-tag">
-                    ROBLOX STUD BUILDER, COMMUNITY MANAGER & QA TESTER
-                </p>
-
-
-                <div class="availability">
-
-                    <span class="status-dot"></span>
-
-                    AVAILABLE FOR WORK
-
-                </div>
-
+            <div class="hero-banner">
+                <img src="images/banner.png" alt="Teocreates banner">
+                <div class="banner-overlay"></div>
             </div>
-
 
             <div class="hero-content">
 
-                <div class="profile-wrapper">
+                <div class="profile-area">
+                    <img src="images/pfp.png" alt="Teocreates profile picture" class="profile-picture">
 
-                    <img
-                        src="images/pfp.png"
-                        alt="Teocreates Profile Picture"
-                        class="profile-image"
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        AVAILABLE FOR WORK
+                    </div>
+                </div>
+
+                <p class="eyebrow">ROBLOX DEVELOPER</p>
+
+                <h1>
+                    Hey, I'm<br>
+                    <span>Teocreates.</span>
+                </h1>
+
+                <p class="hero-text">
+                    I create Roblox Studio builds with a stud-style aesthetic,
+                    manage communities, and provide QA testing.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="button primary-button">
+                        VIEW MY WORK
+                        <span>↘</span>
+                    </a>
+
+                    <a href="#contact" class="button secondary-button">
+                        CONTACT ME
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="scroll-indicator">
+                <span>SCROLL TO EXPLORE</span>
+                <div class="scroll-line"></div>
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+
+            <div class="section-heading reveal">
+                <p class="section-number">01</p>
+
+                <div>
+                    <p class="eyebrow">WHAT I DO</p>
+                    <h2>Services.</h2>
+                </div>
+            </div>
+
+
+            <div class="services-grid">
+
+                <article class="service-card reveal">
+                    <span class="service-number">01</span>
+
+                    <div class="service-content">
+                        <h3>Roblox Studio Building</h3>
+
+                        <p>
+                            Creating detailed Roblox Studio builds with a
+                            unique stud-style aesthetic.
+                        </p>
+                    </div>
+
+                    <span class="service-arrow">↗</span>
+                </article>
+
+
+                <article class="service-card reveal">
+                    <span class="service-number">02</span>
+
+                    <div class="service-content">
+                        <h3>Community Management</h3>
+
+                        <p>
+                            Helping Roblox communities stay organized,
+                            active, and welcoming.
+                        </p>
+                    </div>
+
+                    <span class="service-arrow">↗</span>
+                </article>
+
+
+                <article class="service-card reveal">
+                    <span class="service-number">03</span>
+
+                    <div class="service-content">
+                        <h3>QA Testing</h3>
+
+                        <p>
+                            Testing Roblox experiences and helping identify
+                            bugs and issues before release.
+                        </p>
+                    </div>
+
+                    <span class="service-arrow">↗</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Portfolio -->
+        <section class="section portfolio-section" id="portfolio">
+
+            <div class="section-heading reveal">
+                <p class="section-number">02</p>
+
+                <div>
+                    <p class="eyebrow">SELECTED WORK</p>
+                    <h2>Portfolio.</h2>
+                </div>
+            </div>
+
+
+            <div class="portfolio-placeholder reveal">
+
+                <div class="placeholder-grid"></div>
+
+                <div class="placeholder-content">
+                    <span class="coming-soon-small">PORTFOLIO</span>
+
+                    <h3>N/A</h3>
+
+                    <p>COMING SOON</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact -->
+        <section class="section contact-section" id="contact">
+
+            <div class="section-heading reveal">
+                <p class="section-number">03</p>
+
+                <div>
+                    <p class="eyebrow">GET IN TOUCH</p>
+                    <h2>Contact.</h2>
+                </div>
+            </div>
+
+
+            <div class="contact-container reveal">
+
+                <p class="contact-intro">
+                    Interested in working together? You can find me here.
+                </p>
+
+
+                <div class="contact-links">
+
+                    <a
+                        href="https://x.com/teodevs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="contact-row"
                     >
-
-                </div>
-
-
-                <div class="hero-title">
-
-                    <h1>
-                        TEO
-                    </h1>
-
-                    <h1 class="outlined-text">
-                        CREATES
-                    </h1>
-
-                </div>
-
-            </div>
-
-
-            <div class="hero-bottom">
-
-                <p class="hero-description">
-
-                    Roblox Studio builder specializing in
-                    stud-style builds, community management,
-                    and QA testing.
-
-                </p>
-
-
-                <a
-                    href="#portfolio"
-                    class="scroll-button magnetic"
-                >
-
-                    <span>
-                        SCROLL TO EXPLORE
-                    </span>
-
-                    <span class="arrow">
-                        ↓
-                    </span>
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <section class="banner-section">
-
-            <div class="banner-wrapper reveal">
-
-                <img
-                    src="images/banner.png"
-                    alt="Teocreates Banner"
-                    class="banner-image"
-                >
-
-
-                <div class="banner-overlay">
-
-                    <p>
-                        ROBLOX STUDIO
-                    </p>
-
-
-                    <h2>
-                        BUILDING WORLDS.
-                    </h2>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="about-section">
-
-            <div class="section-number reveal">
-                01
-            </div>
-
-
-            <div class="about-content reveal">
-
-                <p class="section-label">
-                    ABOUT ME
-                </p>
-
-
-                <h2>
-
-                    I BUILD
-
-                    <span>
-                        EXPERIENCES.
-                    </span>
-
-                </h2>
-
-
-                <p class="about-description">
-
-                    I'm Teocreates, a Roblox Studio builder
-                    specializing in stud-style builds,
-                    community management, and QA testing.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section class="skills-section">
-
-            <div class="skills-header reveal">
-
-                <p class="section-label">
-                    WHAT I DO
-                </p>
-
-
-                <h2>
-                    SERVICES
-                </h2>
-
-            </div>
-
-
-            <div class="skills-list">
-
-
-                <div class="skill-item reveal">
-
-                    <span class="skill-number">
-                        01
-                    </span>
-
-
-                    <h3>
-                        ROBLOX STUD BUILDING
-                    </h3>
-
-
-                    <span class="skill-arrow">
-                        ↗
-                    </span>
-
-                </div>
-
-
-                <div class="skill-item reveal">
-
-                    <span class="skill-number">
-                        02
-                    </span>
-
-
-                    <h3>
-                        COMMUNITY MANAGEMENT
-                    </h3>
-
-
-                    <span class="skill-arrow">
-                        ↗
-                    </span>
-
-                </div>
-
-
-                <div class="skill-item reveal">
-
-                    <span class="skill-number">
-                        03
-                    </span>
-
-
-                    <h3>
-                        QA TESTING
-                    </h3>
-
-
-                    <span class="skill-arrow">
-                        ↗
-                    </span>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <section
-            id="portfolio"
-            class="projects-section"
-        >
-
-            <div class="projects-header reveal">
-
-                <p class="section-label">
-                    SELECTED WORK
-                </p>
-
-
-                <h2>
-                    PORTFOLIO
-                </h2>
-
-            </div>
-
-
-            <div
-                class="portfolio-project reveal"
-                id="portfolioProject"
-            >
-
-                <div class="project-number">
-                    01
-                </div>
-
-
-                <div class="project-gallery">
-
-
-                    <div class="project-image image-one">
-
-                        <img
-                            src="images/1.png"
-                            alt="Roblox build portfolio image 1"
-                        >
-
-                    </div>
-
-
-                    <div class="project-image image-two">
-
-                        <img
-                            src="images/2.png"
-                            alt="Roblox build portfolio image 2"
-                        >
-
-                    </div>
-
-
-                    <div class="project-image image-three">
-
-                        <img
-                            src="images/3.png"
-                            alt="Roblox build portfolio image 3"
-                        >
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="project-view">
-
-                    <span>
-                        VIEW PROJECT
-                    </span>
-
-                    <span class="project-arrow">
-                        ↗
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <div
-            class="portfolio-modal"
-            id="portfolioModal"
-        >
-
-            <button
-                class="modal-close magnetic"
-                id="modalClose"
-                type="button"
-                aria-label="Close portfolio"
-            >
-                CLOSE ×
-            </button>
-
-
-            <div class="modal-content">
-
-                <div class="modal-images">
-
-                    <img
-                        src="images/1.png"
-                        alt="Roblox build portfolio image 1"
+                        <div>
+                            <span class="contact-label">TWITTER / X</span>
+                            <span class="contact-value">@teodevs</span>
+                        </div>
+
+                        <span class="contact-arrow">↗</span>
+                    </a>
+
+
+                    <button
+                        class="contact-row discord-row"
+                        id="discordButton"
+                        type="button"
                     >
+                        <div>
+                            <span class="contact-label">DISCORD</span>
+                            <span class="contact-value">@teocreates</span>
+                        </div>
 
-                    <img
-                        src="images/2.png"
-                        alt="Roblox build portfolio image 2"
-                    >
+                        <span class="contact-arrow">↗</span>
+                    </button>
 
-                    <img
-                        src="images/3.png"
-                        alt="Roblox build portfolio image 3"
+
+                    <a
+                        href="https://www.roblox.com/users/11587630212/profile"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="contact-row"
                     >
+                        <div>
+                            <span class="contact-label">ROBLOX</span>
+                            <span class="contact-value">@teocreates</span>
+                        </div>
+
+                        <span class="contact-arrow">↗</span>
+                    </a>
 
                 </div>
-
-            </div>
-
-        </div>
-
-
-        <section
-            id="contact"
-            class="contact-section"
-        >
-
-            <div class="contact-intro reveal">
-
-                <p class="section-label">
-                    GET IN TOUCH
-                </p>
-
-
-                <h2>
-
-                    LET'S
-
-                    <span>
-                        CONNECT.
-                    </span>
-
-                </h2>
-
-            </div>
-
-
-            <div class="contact-links">
-
-
-                <a
-                    href="https://x.com/teodevs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-link magnetic"
-                >
-
-                    <div>
-
-                        <span class="contact-number">
-                            01
-                        </span>
-
-
-                        <h3>
-                            TWITTER / X
-                        </h3>
-
-                    </div>
-
-
-                    <div class="contact-handle">
-
-                        @teodevs
-
-                        <span>
-                            ↗
-                        </span>
-
-                    </div>
-
-                </a>
-
-
-                <button
-                    class="contact-link discord-button magnetic"
-                    id="discordButton"
-                    type="button"
-                >
-
-                    <div>
-
-                        <span class="contact-number">
-                            02
-                        </span>
-
-
-                        <h3>
-                            DISCORD
-                        </h3>
-
-                    </div>
-
-
-                    <div class="contact-handle">
-
-                        @teocreates
-
-                        <span>
-                            ↗
-                        </span>
-
-                    </div>
-
-                </button>
-
-
-                <a
-                    href="https://www.roblox.com/users/11587630212/profile"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-link magnetic"
-                >
-
-                    <div>
-
-                        <span class="contact-number">
-                            03
-                        </span>
-
-
-                        <h3>
-                            ROBLOX
-                        </h3>
-
-                    </div>
-
-
-                    <div class="contact-handle">
-
-                        @teocreates
-
-                        <span>
-                            ↗
-                        </span>
-
-                    </div>
-
-                </a>
-
 
             </div>
 
@@ -583,24 +267,23 @@
     </main>
 
 
+    <!-- Footer -->
     <footer>
 
-        <p>
-            ©
-            <span id="year"></span>
-            TEOCREATES
-        </p>
+        <span>© 2026 TEOCREATES</span>
 
-
-        <p>
-            ROBLOX STUD BUILDER, COMMUNITY MANAGER & QA TESTER
-        </p>
+        <span>ROBLOX DEVELOPER</span>
 
     </footer>
+
+
+    <!-- Discord Notification -->
+    <div class="copy-notification" id="copyNotification">
+        Discord copied
+    </div>
 
 
     <script src="script.js"></script>
 
 </body>
-
 </html>
