@@ -1,4 +1,6 @@
-// Custom Cursor
+// =========================================
+// CUSTOM CURSOR
+// =========================================
 
 const cursor = document.querySelector(".cursor");
 const cursorDot = document.querySelector(".cursor-dot");
@@ -9,143 +11,211 @@ let mouseY = 0;
 let cursorX = 0;
 let cursorY = 0;
 
+
 document.addEventListener("mousemove", (event) => {
+
     mouseX = event.clientX;
     mouseY = event.clientY;
 
-    cursorDot.style.left = mouseX + "px";
-    cursorDot.style.top = mouseY + "px";
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
+
 });
 
 
 function animateCursor() {
+
     cursorX += (mouseX - cursorX) * 0.16;
     cursorY += (mouseY - cursorY) * 0.16;
 
-    cursor.style.left = cursorX + "px";
-    cursor.style.top = cursorY + "px";
+    cursor.style.left = `${cursorX}px`;
+    cursor.style.top = `${cursorY}px`;
 
     requestAnimationFrame(animateCursor);
+
 }
+
 
 animateCursor();
 
 
-// Cursor Hover Effects
+// =========================================
+// CURSOR HOVER
+// =========================================
 
-const interactiveElements = document.querySelectorAll(
-    "a, button, .service-card, .portfolio-placeholder"
-);
+function setupCursorHover() {
 
-interactiveElements.forEach((element) => {
-
-    element.addEventListener("mouseenter", () => {
-        cursor.classList.add("active");
-    });
-
-    element.addEventListener("mouseleave", () => {
-        cursor.classList.remove("active");
-    });
-
-});
+    const elements = document.querySelectorAll(
+        "a, button, .service-card, .portfolio-card"
+    );
 
 
-// Smooth Reveal Animations
+    elements.forEach((element) => {
 
-const revealElements = document.querySelectorAll(".reveal");
-
-const revealObserver = new IntersectionObserver(
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                revealObserver.unobserve(entry.target);
-
-            }
-
+        element.addEventListener("mouseenter", () => {
+            cursor.classList.add("active");
         });
 
-    },
-    {
-        threshold: 0.12
-    }
-);
+
+        element.addEventListener("mouseleave", () => {
+            cursor.classList.remove("active");
+        });
+
+    });
+
+}
+
+
+setupCursorHover();
+
+
+// =========================================
+// SCROLL REVEAL
+// =========================================
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+
+const revealObserver =
+    new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
 
 
 revealElements.forEach((element) => {
+
     revealObserver.observe(element);
+
 });
 
 
-// Discord Copy
+// =========================================
+// DISCORD COPY
+// =========================================
 
-const discordButton = document.getElementById("discordButton");
-const copyNotification = document.getElementById("copyNotification");
+const discordButton =
+    document.getElementById("discordButton");
 
-discordButton.addEventListener("click", async () => {
+const copyNotification =
+    document.getElementById("copyNotification");
 
-    try {
 
-        await navigator.clipboard.writeText("@teocreates");
+discordButton.addEventListener(
+    "click",
+    async () => {
 
-    } catch (error) {
+        const discordUsername = "@teocreates";
 
-        const textArea = document.createElement("textarea");
 
-        textArea.value = "@teocreates";
+        try {
 
-        document.body.appendChild(textArea);
+            await navigator.clipboard.writeText(
+                discordUsername
+            );
 
-        textArea.select();
+        } catch (error) {
 
-        document.execCommand("copy");
+            const textArea =
+                document.createElement("textarea");
 
-        document.body.removeChild(textArea);
+            textArea.value = discordUsername;
+
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+
+            textArea.select();
+
+            document.execCommand("copy");
+
+            textArea.remove();
+
+        }
+
+
+        copyNotification.classList.add("show");
+
+
+        setTimeout(() => {
+
+            copyNotification.classList.remove("show");
+
+        }, 2200);
 
     }
+);
 
 
-    copyNotification.classList.add("show");
+// =========================================
+// BACKGROUND MUSIC
+// =========================================
 
+const music =
+    document.getElementById("backgroundMusic");
 
-    setTimeout(() => {
-        copyNotification.classList.remove("show");
-    }, 2200);
+const musicButton =
+    document.getElementById("musicButton");
 
-});
+const musicIcon =
+    document.getElementById("musicIcon");
 
-
-// Background Music
-
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-const musicIcon = document.getElementById("musicIcon");
 
 music.volume = 0;
 
 let musicStarted = false;
 
+let fadeInterval = null;
 
-// Fade In Music
+
+// =========================================
+// MUSIC FADE
+// =========================================
 
 function fadeInMusic() {
 
-    const fadeInterval = setInterval(() => {
+    if (fadeInterval) {
+        clearInterval(fadeInterval);
+    }
+
+
+    fadeInterval = setInterval(() => {
 
         if (music.volume < 0.45) {
 
             music.volume = Math.min(
-                music.volume + 0.02,
+                music.volume + 0.025,
                 0.45
             );
 
         } else {
 
             clearInterval(fadeInterval);
+
+            fadeInterval = null;
 
         }
 
@@ -154,13 +224,16 @@ function fadeInMusic() {
 }
 
 
-// Start Music
+// =========================================
+// START MUSIC
+// =========================================
 
 function startMusic() {
 
     if (musicStarted) {
         return;
     }
+
 
     music.play()
         .then(() => {
@@ -174,26 +247,32 @@ function startMusic() {
         })
         .catch(() => {
 
-            // Browser may block autoplay.
-            // Music will attempt again when the user interacts.
+            // Autoplay can be blocked by browsers.
+            // Interaction fallback handles this.
 
         });
 
 }
 
 
-// Attempt Autoplay When Website Loads
+// =========================================
+// AUTOPLAY
+// =========================================
 
 window.addEventListener("load", () => {
 
     setTimeout(() => {
+
         startMusic();
-    }, 500);
+
+    }, 700);
 
 });
 
 
-// Browser Autoplay Fallback
+// =========================================
+// AUTOPLAY FALLBACK
+// =========================================
 
 document.addEventListener(
     "click",
@@ -210,80 +289,142 @@ document.addEventListener(
 );
 
 
-// Music Button
+// =========================================
+// MUSIC BUTTON
+// =========================================
 
-musicButton.addEventListener("click", (event) => {
+musicButton.addEventListener(
+    "click",
+    (event) => {
 
-    event.stopPropagation();
-
-
-    if (music.paused) {
-
-        music.play();
-
-        musicIcon.textContent = "♫";
-
-        musicStarted = true;
-
-    } else {
-
-        music.pause();
-
-        musicIcon.textContent = "♪";
-
-    }
-
-});
+        event.stopPropagation();
 
 
-// Smooth Navigation Offset
+        if (music.paused) {
 
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
+            music.play()
+                .then(() => {
 
-    link.addEventListener("click", (event) => {
+                    musicStarted = true;
 
-        const targetId = link.getAttribute("href");
+                    musicIcon.textContent = "♫";
 
-        const target = document.querySelector(targetId);
+                    fadeInMusic();
 
-        if (!target) {
-            return;
+                });
+
+        } else {
+
+            music.pause();
+
+            musicIcon.textContent = "♪";
+
         }
 
-        event.preventDefault();
+    }
+);
 
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+
+// =========================================
+// SMOOTH NAVIGATION
+// =========================================
+
+document
+    .querySelectorAll('a[href^="#"]')
+    .forEach((link) => {
+
+        link.addEventListener(
+            "click",
+            (event) => {
+
+                const targetId =
+                    link.getAttribute("href");
+
+                const target =
+                    document.querySelector(targetId);
+
+
+                if (!target) {
+                    return;
+                }
+
+
+                event.preventDefault();
+
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+        );
 
     });
 
-});
+
+// =========================================
+// NAVBAR SCROLL
+// =========================================
+
+const navbar =
+    document.querySelector(".navbar");
 
 
-// Subtle Navbar Background While Scrolling
+let lastScrollY = 0;
 
-const navbar = document.querySelector(".navbar");
 
-window.addEventListener("scroll", () => {
+window.addEventListener(
+    "scroll",
+    () => {
 
-    if (window.scrollY > 40) {
+        const currentScroll =
+            window.scrollY;
 
-        navbar.style.background =
-            "rgba(9, 9, 9, 0.88)";
 
-        navbar.style.backdropFilter =
-            "blur(14px)";
+        if (currentScroll > 60) {
 
-    } else {
+            navbar.style.boxShadow =
+                "0 16px 50px rgba(0,0,0,.10)";
 
-        navbar.style.background =
-            "linear-gradient(to bottom, rgba(9, 9, 9, 0.95), rgba(9, 9, 9, 0))";
+        } else {
 
-        navbar.style.backdropFilter =
-            "blur(8px)";
+            navbar.style.boxShadow =
+                "0 12px 45px rgba(0,0,0,.07)";
 
+        }
+
+
+        lastScrollY = currentScroll;
+
+    },
+    {
+        passive: true
     }
+);
 
-});
+
+// =========================================
+// REDUCE MOTION SUPPORT
+// =========================================
+
+const prefersReducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+if (prefersReducedMotion.matches) {
+
+    document.documentElement.style.scrollBehavior =
+        "auto";
+
+    document
+        .querySelectorAll(".reveal")
+        .forEach((element) => {
+
+            element.classList.add("visible");
+
+        });
+
+}

@@ -7,121 +7,153 @@
     <title>Teocreates</title>
 
     <link rel="icon" type="image/png" href="images/pfp.png">
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Custom Cursor -->
     <div class="cursor"></div>
-    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
 
-    <!-- Background -->
-    <div class="background-glow"></div>
-    <div class="noise"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-    <!-- Music -->
-    <audio id="backgroundMusic" loop>
-        <source src="music/I Know.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="backgroundMusic" src="music/I Know.mp3" loop></audio>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="#home" class="logo">TEOCREATES</a>
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#top" class="brand">
+            <img src="images/pfp.png" alt="Teocreates" class="brand-pfp">
+            <span>Teocreates</span>
+        </a>
 
-        <nav>
+        <div class="nav-links">
             <a href="#about">About</a>
-            <a href="#portfolio">Work</a>
+            <a href="#work">Work</a>
             <a href="#contact">Contact</a>
-        </nav>
+        </div>
 
-        <button class="music-button" id="musicButton" aria-label="Toggle music">
-            <span id="musicIcon">♪</span>
+        <button class="music-button" id="musicToggle" aria-label="Toggle music">
+            <span class="music-bars">
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
         </button>
-    </header>
+    </nav>
 
 
-    <main>
+    <!-- HERO -->
+    <main id="top">
 
-        <!-- Hero -->
-        <section class="hero" id="home">
+        <section class="hero">
 
-            <div class="hero-banner">
-                <img src="images/banner.png" alt="Teocreates banner">
-                <div class="banner-overlay"></div>
+            <div class="hero-image">
+                <img src="images/banner.png" alt="">
+                <div class="hero-image-overlay"></div>
             </div>
 
             <div class="hero-content">
 
-                <div class="profile-area">
-                    <img src="images/pfp.png" alt="Teocreates profile picture" class="profile-picture">
+                <div class="hero-profile reveal">
+                    <div class="profile-image-wrap">
+                        <img src="images/pfp.png" alt="Teocreates">
+                        <span class="online-dot"></span>
+                    </div>
 
-                    <div class="status">
-                        <span class="status-dot"></span>
-                        AVAILABLE FOR WORK
+                    <div>
+                        <span class="profile-name">Teocreates</span>
+                        <span class="profile-status">Available for projects</span>
                     </div>
                 </div>
 
-                <p class="eyebrow">ROBLOX DEVELOPER</p>
+                <div class="hero-text reveal">
 
-                <h1>
-                    Hey, I'm<br>
-                    <span>Teocreates.</span>
-                </h1>
+                    <p class="eyebrow">
+                        BUILDING · MANAGING · TESTING
+                    </p>
 
-                <p class="hero-text">
-                    I create Roblox Studio builds with a stud-style aesthetic,
-                    manage communities, and provide QA testing.
-                </p>
+                    <h1>
+                        I build things<br>
+                        <span>worth playing.</span>
+                    </h1>
 
-                <div class="hero-buttons">
-                    <a href="#portfolio" class="button primary-button">
-                        VIEW MY WORK
-                        <span>↘</span>
-                    </a>
+                    <p class="hero-description">
+                        Roblox developer specializing in stud-style building,
+                        community management, and QA testing.
+                    </p>
 
-                    <a href="#contact" class="button secondary-button">
-                        CONTACT ME
-                    </a>
+                    <div class="hero-buttons">
+                        <a href="#work" class="button button-dark">
+                            View my work
+                            <span>↗</span>
+                        </a>
+
+                        <a href="#contact" class="button button-light">
+                            Get in touch
+                        </a>
+                    </div>
+
                 </div>
 
             </div>
 
             <div class="scroll-indicator">
-                <span>SCROLL TO EXPLORE</span>
-                <div class="scroll-line"></div>
+                <span>SCROLL</span>
+                <div></div>
             </div>
 
         </section>
 
 
-        <!-- About -->
+        <!-- ABOUT -->
         <section class="section about-section" id="about">
 
             <div class="section-heading reveal">
-                <p class="section-number">01</p>
-
-                <div>
-                    <p class="eyebrow">WHAT I DO</p>
-                    <h2>Services.</h2>
-                </div>
+                <span class="section-number">01</span>
+                <span class="section-label">ABOUT</span>
             </div>
 
+            <div class="about-content">
+
+                <h2 class="reveal">
+                    Small team.<br>
+                    <span>Big ideas.</span>
+                </h2>
+
+                <p class="about-text reveal">
+                    I'm Teocreates, a Roblox creator focused on making
+                    polished experiences and helping communities grow.
+                    I work across building, management, and testing to
+                    help turn ideas into something players actually enjoy.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES -->
+        <section class="section services-section">
+
+            <div class="section-heading reveal">
+                <span class="section-number">02</span>
+                <span class="section-label">WHAT I DO</span>
+            </div>
 
             <div class="services-grid">
 
                 <article class="service-card reveal">
                     <span class="service-number">01</span>
 
-                    <div class="service-content">
-                        <h3>Roblox Studio Building</h3>
+                    <div class="service-icon">◆</div>
 
-                        <p>
-                            Creating detailed Roblox Studio builds with a
-                            unique stud-style aesthetic.
-                        </p>
-                    </div>
+                    <h3>Stud Building</h3>
+
+                    <p>
+                        Roblox Studio building focused on clean,
+                        detailed stud-style environments.
+                    </p>
 
                     <span class="service-arrow">↗</span>
                 </article>
@@ -130,14 +162,14 @@
                 <article class="service-card reveal">
                     <span class="service-number">02</span>
 
-                    <div class="service-content">
-                        <h3>Community Management</h3>
+                    <div class="service-icon">◎</div>
 
-                        <p>
-                            Helping Roblox communities stay organized,
-                            active, and welcoming.
-                        </p>
-                    </div>
+                    <h3>Community Management</h3>
+
+                    <p>
+                        Helping communities stay organized,
+                        active, and welcoming.
+                    </p>
 
                     <span class="service-arrow">↗</span>
                 </article>
@@ -146,14 +178,14 @@
                 <article class="service-card reveal">
                     <span class="service-number">03</span>
 
-                    <div class="service-content">
-                        <h3>QA Testing</h3>
+                    <div class="service-icon">✓</div>
 
-                        <p>
-                            Testing Roblox experiences and helping identify
-                            bugs and issues before release.
-                        </p>
-                    </div>
+                    <h3>QA Testing</h3>
+
+                    <p>
+                        Finding bugs, issues, and areas that
+                        can be improved before release.
+                    </p>
 
                     <span class="service-arrow">↗</span>
                 </article>
@@ -163,29 +195,19 @@
         </section>
 
 
-        <!-- Portfolio -->
-        <section class="section portfolio-section" id="portfolio">
+        <!-- WORK -->
+        <section class="section work-section" id="work">
 
             <div class="section-heading reveal">
-                <p class="section-number">02</p>
-
-                <div>
-                    <p class="eyebrow">SELECTED WORK</p>
-                    <h2>Portfolio.</h2>
-                </div>
+                <span class="section-number">03</span>
+                <span class="section-label">SELECTED WORK</span>
             </div>
 
+            <div class="portfolio-card reveal">
 
-            <div class="portfolio-placeholder reveal">
-
-                <div class="placeholder-grid"></div>
-
-                <div class="placeholder-content">
-                    <span class="coming-soon-small">PORTFOLIO</span>
-
-                    <h3>N/A</h3>
-
-                    <p>COMING SOON</p>
+                <div class="portfolio-placeholder">
+                    <span>N/A</span>
+                    <small>COMING SOON</small>
                 </div>
 
             </div>
@@ -193,51 +215,39 @@
         </section>
 
 
-        <!-- Contact -->
+        <!-- CONTACT -->
         <section class="section contact-section" id="contact">
 
             <div class="section-heading reveal">
-                <p class="section-number">03</p>
-
-                <div>
-                    <p class="eyebrow">GET IN TOUCH</p>
-                    <h2>Contact.</h2>
-                </div>
+                <span class="section-number">04</span>
+                <span class="section-label">CONTACT</span>
             </div>
 
+            <div class="contact-content">
 
-            <div class="contact-container reveal">
+                <div class="contact-title reveal">
+                    <h2>
+                        Let's make<br>
+                        <span>something.</span>
+                    </h2>
 
-                <p class="contact-intro">
-                    Interested in working together? You can find me here.
-                </p>
+                    <p>
+                        Have a project, group, or idea you'd like
+                        help with? Reach out.
+                    </p>
+                </div>
 
 
-                <div class="contact-links">
+                <div class="contact-links reveal">
 
-                    <a
-                        href="https://x.com/teodevs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="contact-row"
-                    >
-                        <div>
-                            <span class="contact-label">TWITTER / X</span>
-                            <span class="contact-value">@teodevs</span>
+                    <button class="contact-card" id="discordCopy">
+                        <div class="contact-icon discord-icon">
+                            <span>DS</span>
                         </div>
 
-                        <span class="contact-arrow">↗</span>
-                    </a>
-
-
-                    <button
-                        class="contact-row discord-row"
-                        id="discordButton"
-                        type="button"
-                    >
-                        <div>
-                            <span class="contact-label">DISCORD</span>
-                            <span class="contact-value">@teocreates</span>
+                        <div class="contact-info">
+                            <small>DISCORD</small>
+                            <strong>@teocreates</strong>
                         </div>
 
                         <span class="contact-arrow">↗</span>
@@ -248,11 +258,15 @@
                         href="https://www.roblox.com/users/11587630212/profile"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-row"
+                        class="contact-card"
                     >
-                        <div>
-                            <span class="contact-label">ROBLOX</span>
-                            <span class="contact-value">@teocreates</span>
+                        <div class="contact-icon roblox-icon">
+                            <span>R</span>
+                        </div>
+
+                        <div class="contact-info">
+                            <small>ROBLOX</small>
+                            <strong>@teocreates</strong>
                         </div>
 
                         <span class="contact-arrow">↗</span>
@@ -267,21 +281,24 @@
     </main>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
 
-        <span>© 2026 TEOCREATES</span>
+        <div class="footer-brand">
+            <img src="images/pfp.png" alt="Teocreates">
+            <span>Teocreates</span>
+        </div>
 
-        <span>ROBLOX DEVELOPER</span>
+        <span>© 2026 Teocreates</span>
+
+        <a href="#top">BACK TO TOP ↑</a>
 
     </footer>
 
 
-    <!-- Discord Notification -->
     <div class="copy-notification" id="copyNotification">
-        Discord copied
+        Discord username copied
     </div>
-
 
     <script src="script.js"></script>
 
